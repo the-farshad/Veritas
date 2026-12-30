@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Veritas options</title>
+    <style>
+      body { max-width: 600px; margin: 16px; font: 14px/1.5 system-ui, sans-serif; }
+      textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; }
+      label:has(> input) { display: flex; gap: 6px; align-items: baseline; margin: 4px 0; }
+      .note { color: #555; }
+      .indent { margin-left: 22px; }
+    </style>
+  </head>
+  <body>
+    <h1>What to filter</h1>
+    <label><input type="checkbox" id="ai-media" /> AI-generated videos and images</label>
+    <label><input type="checkbox" id="ai-features" /> The sites' own AI features (experimental): Google AI Overviews and AI Mode, YouTube's Ask button, Meta AI, Grok</label>
+    <label><input type="checkbox" id="ai-text" /> AI-written text: pages from the sites in your list below</label>
+
+    <h2>What to do</h2>
+    <label><input type="radio" name="action" value="label" /> Label it: a badge, with images and videos blurred until you click Show</label>
+    <label><input type="radio" name="action" value="hide" /> Hide it completely</label>
+    <p class="note">The sites' own AI features are always hidden when you turn them on above.</p>
+
+    <h2>How Veritas recognizes AI content</h2>
+    <label><input type="checkbox" id="platform-labels" /> The platform's own AI labels, such as YouTube's "Made with AI"</label>
+    <label><input type="checkbox" id="community-lists" /> Community lists, downloaded from GitHub once a day</label>
+    <p class="note indent">
+      <a href="https://github.com/Override92/AiSList">AiSList</a> (YouTube channels, CC BY-NC 4.0) and
+      <a href="https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist">HUGE AI Blocklist</a> (sites with AI
+      images, CC0). <span id="list-status"></span> <button id="update-lists">Update now</button>
+    </p>
+    <label><input type="checkbox" id="image-metadata" /> Image metadata on all websites: C2PA Content Credentials and the IPTC digital source type</label>
+    <p class="note indent">When you save, your browser asks you to allow Veritas on all websites.</p>
+    <p class="note">Your own lists below are always used.</p>
+
+    <h2>Sites</h2>
+    <label><input type="checkbox" data-site="youtube" /> YouTube</label>
+    <label><input type="checkbox" data-site="google" /> Google Search (experimental)</label>
+    <label><input type="checkbox" data-site="social" /> Social media (experimental): Facebook, Instagram, X, TikTok, Pinterest</label>
+
+    <h2>Your lists</h2>
+    <p><label for="own-channels">YouTube channels to mark as AI, one per line (<code>@handle</code>, channel ID, or channel URL):</label></p>
+    <textarea id="own-channels" rows="4" spellcheck="false"></textarea>
+    <p><label for="allowed-channels">YouTube channels never to mark as AI, even when a list includes them:</label></p>
+    <textarea id="allowed-channels" rows="4" spellcheck="false"></textarea>
+    <p><label for="own-sites">Sites with AI-written content, one per line, for example <code>example.com</code>:</label></p>
+    <textarea id="own-sites" rows="4" spellcheck="false"></textarea>
+    <p class="note">
+      With AI-written text turned on, Veritas marks these sites in Google results and, once you allow it on them when
+      you save, on the sites themselves.
+    </p>
+    <p class="note">
+      You can also right-click on YouTube and choose "Mark this channel as AI" or "Never mark this channel as AI", or
+      right-click any page and choose "Mark this site as AI content".
+    </p>
+
+    <p><button id="save">Save</button> <span id="status" role="status"></span></p>
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+/* Hidden items and the sites' own AI features. */
+[data-veritas="hide"],
+[data-veritas-feature] {
+  display: none !important;
+}
+
+/* Labeled items: media are blurred until the user clicks Show. */
+[data-veritas="label"]:not([data-veritas-shown]) :is(img, video, picture, canvas) {
+  filter: blur(16px) !important;
+}
+
+img[data-veritas="label"]:not([data-veritas-shown]) {
+  filter: blur(16px) !important;
+  outline: 3px solid #b45309 !important;
+  outline-offset: -3px;
+  cursor: pointer !important;
+}
