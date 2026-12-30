@@ -1,0 +1,9 @@
+{
+  "name": "veritas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that labels or hides AI-generated content on YouTube, Google Search, social media, and any website.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
